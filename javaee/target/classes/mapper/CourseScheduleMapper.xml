@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.CourseScheduleMapper">
+    <select id="findByClassroomId" resultType="CourseSchedule">
+        SELECT s.*, c.name AS classroomName FROM course_schedule s
+        LEFT JOIN classroom c ON s.classroom_id=c.id WHERE s.classroom_id=#{classroomId}
+        ORDER BY FIELD(week_day,'周一','周二','周三','周四','周五','周六','周日'), time_slot
+    </select>
+    <select id="findAll" resultType="CourseSchedule">
+        SELECT s.*, c.name AS classroomName FROM course_schedule s
+        LEFT JOIN classroom c ON s.classroom_id=c.id ORDER BY s.id
+    </select>
+    <select id="findById" resultType="CourseSchedule">
+        SELECT s.*, c.name AS classroomName FROM course_schedule s
+        LEFT JOIN classroom c ON s.classroom_id=c.id WHERE s.id=#{id}
+    </select>
+    <insert id="insert" parameterType="CourseSchedule" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course_schedule(classroom_id,course_name,teacher,week_day,time_slot,start_week,end_week)
+        VALUES(#{classroomId},#{courseName},#{teacher},#{weekDay},#{timeSlot},#{startWeek},#{endWeek})
+    </insert>
+    <update id="update" parameterType="CourseSchedule">
+        UPDATE course_schedule SET classroom_id=#{classroomId},course_name=#{courseName},
+        teacher=#{teacher},week_day=#{weekDay},time_slot=#{timeSlot},
+        start_week=#{startWeek},end_week=#{endWeek} WHERE id=#{id}
+    </update>
+    <delete id="deleteByIds">
+        DELETE FROM course_schedule WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

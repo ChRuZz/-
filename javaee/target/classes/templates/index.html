@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>教室信息管理系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{display:flex;height:100vh;font-family:'Microsoft YaHei'}
+.sidebar{width:220px;background:#2c3e50;color:#fff;padding:20px}
+.sidebar h3{text-align:center;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:15px}
+.sidebar a{color:#bdc3c7;text-decoration:none;display:block;padding:12px 15px;border-radius:5px;transition:.2s}
+.sidebar a:hover{background:rgba(255,255,255,.1);color:#fff}
+.content{flex:1;padding:30px;background:#f5f6fa;overflow-y:auto}
+.user-info{margin-top:auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:#95a5a6}
+</style></head>
+<body>
+<div class="sidebar"><h3>教室管理系统</h3>
+<a href="/classroom/list">🏫 教室管理</a>
+<a href="/schedule/list">📅 课程安排</a>
+<a href="/equipment/list">🔧 设备报修</a>
+<div class="user-info"><p>👤 <span th:text="${user.realname}?:${user.username}"></span></p>
+<a href="/logout" style="color:#e74c3c">🚪 注销</a></div></div>
+<div class="content"><h2>欢迎使用教室信息管理系统</h2>
+<p style="margin-top:20px;color:#666;">当前用户：<strong th:text="${user.realname}?:${user.username}"></strong>
+（<span th:text="${user.role}"></span>）</p>
+<p style="margin-top:10px;color:#999;">请从左侧菜单选择功能模块</p></div>
+</body></html>

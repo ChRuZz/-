@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.EquipmentMaintainMapper">
+    <select id="findAll" resultType="EquipmentMaintain">
+        SELECT e.*, c.name AS classroomName FROM equipment_maintain e
+        LEFT JOIN classroom c ON e.classroom_id=c.id ORDER BY e.report_time DESC
+    </select>
+    <insert id="insert" parameterType="EquipmentMaintain" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equipment_maintain(classroom_id,equip_name,issue,status)
+        VALUES(#{classroomId},#{equipName},#{issue},'pending')
+    </insert>
+    <update id="updateStatus">
+        UPDATE equipment_maintain SET status=#{status} WHERE id=#{id}
+    </update>
+    <delete id="deleteByIds">
+        DELETE FROM equipment_maintain WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

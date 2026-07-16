@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.LeaveMapper">
+    <resultMap id="LeaveResult" type="Leave">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="type_id" property="typeId"/>
+        <result column="start_date" property="startDate"/>
+        <result column="end_date" property="endDate"/>
+        <result column="days" property="days"/>
+        <result column="reason" property="reason"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="username" property="username"/>
+        <result column="type_name" property="typeName"/>
+    </resultMap>
+
+    <select id="findByPage" resultMap="LeaveResult">
+        SELECT l.*, u.username, lt.name AS type_name
+        FROM `leave` l
+        LEFT JOIN user u ON l.user_id=u.id
+        LEFT JOIN leave_type lt ON l.type_id=lt.id
+        <where>
+            <if test="userId != null">AND l.user_id=#{userId}</if>
+            <if test="status != null and status != ''">AND l.status=#{status}</if>
+        </where>
+        ORDER BY l.create_time DESC LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM `leave`
+        <where>
+            <if test="userId != null">AND user_id=#{userId}</if>
+            <if test="status != null and status != ''">AND status=#{status}</if>
+        </where>
+    </select>
+
+    <select id="findById" resultMap="LeaveResult">
+        SELECT l.*, u.username, lt.name AS type_name FROM `leave` l
+        LEFT JOIN user u ON l.user_id=u.id
+        LEFT JOIN leave_type lt ON l.type_id=lt.id WHERE l.id=#{id}
+    </select>
+
+    <insert id="insert" parameterType="Leave" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `leave`(user_id, type_id, start_date, end_date, days, reason, status)
+        VALUES(#{userId}, #{typeId}, #{startDate}, #{endDate}, #{days}, #{reason}, 'pending')
+    </insert>
+
+    <update id="update" parameterType="Leave">
+        UPDATE `leave` SET type_id=#{typeId}, start_date=#{startDate},
+        end_date=#{endDate}, days=#{days}, reason=#{reason} WHERE id=#{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE `leave` SET status=#{status} WHERE id=#{id}
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM `leave` WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>
