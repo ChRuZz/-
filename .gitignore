@@ -1,0 +1,27 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Java build
+out/
+target/
+build/
+*.class
+*.jar
+*.war
+
+# Maven / Gradle
+.gradle/
+.mvn/
+
+# Node.js
+node_modules/
+dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
